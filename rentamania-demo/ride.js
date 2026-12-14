@@ -65,3 +65,35 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  const io=new IntersectionObserver((items)=>{for(const it of items)if(it.isIntersecting){it.target.classList.add('visible');io.unobserve(it.target);}},{threshold:.17});
  document.querySelectorAll('.fleet,.terms,.booking').forEach(el=>io.observe(el));
 }
+
+const motionButton=q('#motionControl'), routeSvg=q('.coastRoute svg'), runner=q('#runnerMotion'), root=document.documentElement;
+let allowMotion=!reduced.matches, routeStarted=false;
+try{if(sessionStorage.getItem('rentamania-motion')==='paused')allowMotion=false;}catch{}
+function refreshMotion(){
+ motionButton.hidden=reduced.matches;
+ const playing=allowMotion&&!reduced.matches;
+ root.toggleAttribute('data-motion-paused',!playing);
+ const title=playing?'Приостановить анимацию':'Включить анимацию';
+ motionButton.setAttribute('aria-label',title);
+ motionButton.title=title;
+ if(playing){
+  if(typeof routeSvg.unpauseAnimations==='function')routeSvg.unpauseAnimations();
+  if(!routeStarted&&typeof runner.beginElement==='function'){
+   runner.beginElement();
+   routeStarted=true;
+  }
+ }else if(typeof routeSvg.pauseAnimations==='function')routeSvg.pauseAnimations();
+ routeSvg.toggleAttribute('data-runner',playing&&routeStarted);
+}
+motionButton.addEventListener('click',()=>{
+ allowMotion=!allowMotion;
+ try{sessionStorage.setItem('rentamania-motion',allowMotion?'playing':'paused');}catch{}
+ refreshMotion();
+});
+if(typeof reduced.addEventListener==='function')reduced.addEventListener('change',()=>{
+ if(!reduced.matches){
+  try{allowMotion=sessionStorage.getItem('rentamania-motion')!=='paused';}catch{allowMotion=true;}
+ }
+ refreshMotion();
+});
+refreshMotion();

@@ -67,3 +67,38 @@ dialog{background:var(--cream);color:var(--night);border:1px solid #729687;borde
 }
 @media(max-width:359px){.heroActions{column-gap:9px}.heroActions .quietAction{font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){.journey,.journey:hover,.journey:active,.ctaCompass,.choose:active{translate:none;scale:none;transform:none}.card:hover img{transform:none}}
+/* Stronger, controllable motion: a booking pulse, a floating accent word,
+   and a traced route with a live marker. No motion is needed to use the page. */
+.motionControl[hidden]{display:none}
+.motionControl{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #fff6;border-radius:22px;background:#08282d62;color:#f8ffd0}
+.motionControl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.motionControl .playShape,[data-motion-paused] .motionControl .pauseShape{display:none}
+[data-motion-paused] .motionControl .playShape{display:block}
+.pulseWrap{position:relative;display:inline-flex;isolation:isolate;border-radius:10px}
+.pulseWrap::before,.pulseWrap::after{position:absolute;inset:0;content:"";border-radius:11px;border:2px solid #ddfc75;opacity:0;pointer-events:none;z-index:-1}
+.pulseWrap::after{border-width:1px}
+.pulseWrap .journey{z-index:1}
+.coastRunner{fill:var(--lime);stroke:#eaffb5;stroke-width:2;opacity:0}
+[data-runner] .coastRunner{opacity:1}
+.hero h1>span,.hero h1>em{display:inline-block}
+.hero h1>em{transform-origin:20% 60%;text-shadow:0 6px 26px #0e3c2a48}
+.car img{object-position:center 61%}
+@keyframes heroBreathe{0%,100%{transform:scale(1.015) translate3d(0,0,0)}50%{transform:scale(1.065) translate3d(1.25%,.55%,0)}}
+@keyframes titlePlay{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(11px,-7px) rotate(-2.2deg)}}
+@keyframes buckle{0%,100%{transform:scale(1)}15%{transform:scale(1.04)}32%{transform:scale(1)}42%{transform:scale(1.025)}54%{transform:scale(1)}}
+@keyframes ctaWave{0%,52%,100%{opacity:0;transform:scale(1)}8%{opacity:.76;transform:scale(1.02)}47%{opacity:0;transform:scale(1.15,1.56)}}
+@keyframes ctaWave2{0%,64%,100%{opacity:0;transform:scale(1)}21%{opacity:.46;transform:scale(1.02)}60%{opacity:0;transform:scale(1.17,1.68)}}
+@keyframes wordIn{from{transform:translate(-17px,12px) rotate(-4deg);opacity:.25}65%{transform:translate(3px,-2px) rotate(1deg);opacity:1}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .hero::before{animation:heroCoast 2.08s cubic-bezier(.21,.6,.28,1) both,heroBreathe 12s 2.08s ease-in-out infinite}
+ .hero h1>em{animation:titlePlay 5.3s .8s ease-in-out infinite}
+ .hero .pulseWrap{animation:buckle 2.65s .88s ease-out infinite}
+ .hero .pulseWrap::before{animation:ctaWave 2.65s .88s ease-out infinite}
+ .hero .pulseWrap::after{animation:ctaWave2 2.65s .88s ease-out infinite}
+ .routePulse{animation:routeStop 1.3s 1.8s ease-out infinite}
+ .fleet.visible h2 em,.terms.visible h2 em,.booking.visible h2 em{display:inline-block;animation:wordIn .7s ease-out both}
+}
+[data-motion-paused] *,[data-motion-paused] *::before,[data-motion-paused] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:650px){.motionControl{min-width:40px;min-height:40px}.motionControl svg{width:17px;height:17px}.hero h1>em{margin-right:12px}}
+@media(prefers-reduced-motion:reduce){.motionControl{display:none!important}.coastRunner{display:none}}
+@media(max-width:650px){.hero h1{font-size:clamp(2.3rem,11.35vw,4.1rem)}.hero h1>span{white-space:nowrap}}
