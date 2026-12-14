@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cnr-Latn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#131b19">
+<meta name="description" content="Iznajmljivanje skutera u Crnoj Gori. Izaberite grad, datume i skuter za vožnju uz Jadran. Prijedlog redizajna za Viva Rent a Scooter.">
+<title>VIVA Rent a Scooter • Iznajmljivanje skutera u Crnoj Gori</title>
+<link rel="preload" as="image" href="assets/boka.webp"><link rel="stylesheet" href="viva.css?v=3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffac76'/%3E%3Cpath d='M7 9l8 15 10-15' stroke='%23131b19' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+</head><body>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+
+<header class="wrap top" id="vrh">
+ <a class="brand" href="#vrh" aria-label="Viva Rent a Scooter, naslovna"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" stroke="currentColor"/><path d="M10 12l8.4 16L30 12m-5 0-5.8 9" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>VIVA</b><small>RENT A SCOOTER</small></span></a>
+ <nav aria-label="Navigacija"><a href="#skuteri">Skuteri</a><a href="#najam">Kako funkcioniše</a></nav>
+ <a class="phone" href="tel:+38268123568"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3H3c-.8 10 8 18.8 18 18v-4l-5-2-2 2c-3-1-6-4-7-7l2-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>+382 68 123 568</span></a>
+</header>
+<main id="sadrzaj">
+<section class="hero" aria-labelledby="naslov">
+ <div class="wrap heroInner">
+  <div class="heroCopy">
+   <p class="eyebrow"><span></span> IZNAJMLJIVANJE SKUTERA U CRNOJ GORI</p>
+   <h1 id="naslov">Crna Gora<br> <em>na dva točka.</em></h1>
+   <p class="intro">Od jutarnje kafe u Kotoru do kupanja kod Budve. Izaberite skuter, a mi ga dostavljamo na dogovorenu adresu.</p>
+  </div>
+  <div class="sceneNote" aria-hidden="true"><svg viewBox="0 0 36 36" width="33" height="33" fill="none"><circle cx="18" cy="18" r="13" stroke="currentColor" opacity=".55"/><path d="m22 13-2 7-6 3 2-7zM18 1v6m0 22v6M1 18h6m22 0h6" stroke="currentColor" stroke-linecap="round"/></svg><span>ILUSTRACIJA PRIMORJA<br><strong>BOKA KOTORSKA</strong></span></div>
+  <form class="booking" id="rezervacija">
+   <div class="bookingHead"><strong>Provjerite dostupnost</strong><span>Upit za cijenu i dostavu</span></div>
+   <div class="fields">
+    <label>Grad za dostavu<span class="select"><select id="grad" name="grad" required><option value="" selected disabled>Izaberite grad</option><option>Budva</option><option>Kotor</option><option>Tivat</option><option>Herceg Novi</option><option>Ulcinj</option><option>Drugi grad</option></select></span></label>
+    <label>Preuzimanje<span class="dateControl"><input required type="date" name="od" id="od"><span class="dateFace" aria-hidden="true"><span>Izaberite datum</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="6" width="17" height="15" rx="2"/><path d="M7.5 3.5v5m9-5v5M4 10h16"/></svg></span></span></label>
+    <label>Vraćanje<span class="dateControl"><input required type="date" name="do" id="do"><span class="dateFace" aria-hidden="true"><span>Izaberite datum</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="6" width="17" height="15" rx="2"/><path d="M7.5 3.5v5m9-5v5M4 10h16"/></svg></span></span></label>
+    <button class="hot" type="submit">Pripremi upit</button>
+   </div>
+   <p class="bookingNote" id="picked">Odaberite datume. Cijena zavisi od skutera i trajanja najma.</p>
+  </form>
+ </div>
+</section>
+<div class="ribbon"><div class="wrap route">
+ <span class="routeLabel">GDJE VOZIMO</span>
+ <div class="ticker" id="gradovi"><div class="tickerRun"><span class="tickerSet"><b>Budva</b><i></i><b>Kotor</b><i></i><b>Tivat</b><i></i><b>Herceg Novi</b><i></i><b>Ulcinj</b><i></i></span><span class="tickerSet tickerCopy" aria-hidden="true"><b>Budva</b><i></i><b>Kotor</b><i></i><b>Tivat</b><i></i><b>Herceg Novi</b><i></i><b>Ulcinj</b><i></i></span></div></div>
+ <button type="button" class="tickerToggle" aria-label="Pauziraj animaciju gradova" aria-controls="gradovi" title="Pauziraj animaciju gradova">
+  <svg class="pauseIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
+  <svg class="playIcon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+ </button>
+</div></div>
+<section class="fleet" id="skuteri" aria-labelledby="flota">
+ <div class="wrap">
+  <p class="eyebrow"><span></span> VIVA FLOTA</p>
+  <div class="fleetHead"><h2 id="flota">Skuter po<br><em>vašoj mjeri.</em></h2><p>Za kratku vožnju po gradu ili cijeli dan na obali. Odaberite model i pitajte za cijenu za svoje datume.</p></div>
+  <div class="fleetGrid">
+   <div class="choices" aria-label="Modeli skutera">
+    <button type="button" class="model active" aria-pressed="true" data-id="tweet"><span class="cc">50 cm³</span><span class="modelTitle"><b>Peugeot Tweet RS</b><small>Za gradske vožnje</small></span><i aria-hidden="true"></i></button>
+    <button type="button" class="model" aria-pressed="false" data-id="kymco"><span class="cc">125 cm³</span><span class="modelTitle"><b>Kymco Agility 16+</b><small>Za grad i okolinu</small></span><i aria-hidden="true"></i></button>
+    <button type="button" class="model" aria-pressed="false" data-id="beverly"><span class="cc">300 cm³</span><span class="modelTitle"><b>Beverly Tourer</b><small>Za duže vožnje</small></span><i aria-hidden="true"></i></button>
+   </div>
+   <figure class="product"><img id="bike" src="assets/tweet.webp" width="700" height="430" loading="lazy" alt="Peugeot Tweet RS"><figcaption><span id="bikeMeta">Peugeot Tweet RS · 50 cm³</span><button type="button" class="light" id="choose">Izaberi ovaj skuter</button></figcaption></figure>
+  </div>
+ </div>
+</section>
+<section class="last" id="najam" aria-labelledby="proces"><div class="wrap">
+ <p class="eyebrow"><span></span> PREUZIMANJE BEZ OBILASKA POSLOVNICE</p>
+ <div class="endgrid"><h2 id="proces">Do vožnje<br><em>u tri koraka.</em></h2>
+  <ol><li><b>Izaberite grad i datume</b><span>Dodajte model ako već znate koji želite.</span></li><li><b>Dogovorite detalje</b><span>Viva potvrđuje cijenu, dostupnost i uslove najma.</span></li><li><b>Preuzmite skuter na adresi</b><span>Mjesto i vrijeme dostave dogovarate unaprijed.</span></li></ol></div>
+ <div class="endLinks"><a class="hot" href="#rezervacija">Provjeri dostupnost</a><a class="contact" href="tel:+38268123568">Pozovi +382 68 123 568</a></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>VIVA RENT A SCOOTER · CRNA GORA</span><span>Prijedlog redizajna · forme ne šalju podatke</span><a href="https://vivarent.me/">Zvanični sajt</a></div></footer>
+<dialog id="preview" aria-labelledby="upitTitle"><div class="dialogBody"><button type="button" class="close" aria-label="Zatvori pregled">×</button><p class="eyebrow"><span></span> PREGLED UPITA</p><h2 id="upitTitle">Vaš plan vožnje</h2><dl><div><dt>Grad</dt><dd id="outGrad"></dd></div><div><dt>Datumi</dt><dd id="outDatumi"></dd></div><div><dt>Skuter</dt><dd id="outBike"></dd></div></dl><p>Ovo je demonstracija. Upit nije poslat i termin nije rezervisan.</p><button class="hot" type="button" id="closePreview">U redu</button></div></dialog>
+<script src="viva.js?v=3"></script>
+</body></html>
