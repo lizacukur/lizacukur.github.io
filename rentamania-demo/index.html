@@ -4,7 +4,7 @@
 <title>Rentamania · Аренда авто, багги и скутеров в Пафосе</title>
 <meta name="description" content="Концепт сайта Rentamania: аренда авто, багги и скутеров в Пафосе и Хлораке. Бронь без предоплаты, расчёт при получении.">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#062f36">
-<link rel="preload" href="assets/cyprus.webp" as="image"><link rel="stylesheet" href="screen.css">
+<link rel="preload" href="assets/cyprus.webp" as="image"><link rel="stylesheet" href="screen.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23ddfc75'/%3E%3Cpath d='M9 29V8h12c9 0 9 12 0 12h-9m6 0 9 9' fill='none' stroke='%23062f36' stroke-width='3'/%3E%3C/svg%3E">
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
@@ -16,11 +16,19 @@
 </header>
 <section class="hero" id="main" aria-labelledby="headline">
  <div class="wrap heroInner">
+  <div class="coastRoute" aria-hidden="true">
+   <svg viewBox="0 0 310 290" fill="none" focusable="false">
+    <path d="M37 239C71 206 138 227 144 178c5-39-55-39-38-81 17-44 97-13 164-61" class="routeTrace"/>
+    <path pathLength="100" d="M37 239C71 206 138 227 144 178c5-39-55-39-38-81 17-44 97-13 164-61" class="routeDraw"/>
+    <circle cx="37" cy="239" r="6" class="routePin routeStart"/><circle cx="144" cy="178" r="5" class="routePin routeMid"/><circle cx="270" cy="36" r="7" class="routePin routeFinish"/>
+    <circle cx="270" cy="36" r="7" class="routePulse"/>
+   </svg>
+  </div>
   <div class="copy revealHero">
    <p class="eyebrow"><span class="tick"></span> АРЕНДА ТРАНСПОРТА · ПАФОС И ХЛОРАКА</p>
    <h1 id="headline">Кипр в своём<br><em>темпе.</em></h1>
    <p class="lead">Возьмите авто, багги или скутер. Забронируйте без предоплаты, рассчитаетесь при получении ключей.</p>
-   <a class="primary" href="#booking">Подобрать транспорт</a>
+   <div class="heroActions"><a class="primary journey" href="#fleet"><span>Подобрать транспорт</span><span class="ctaCompass" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m15.7 8.3-2.2 5.2-5.2 2.2 2.2-5.2z"/></svg></span></a><a class="quietAction" href="#booking">Сразу к датам</a></div>
   </div>
   <div class="fieldNote" aria-hidden="true"><svg width="47" height="47" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="#cdf2cf" opacity=".8"/><circle cx="24" cy="24" r="13" stroke="#cdf2cf" opacity=".6"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7m-18-11 1.5 9.5L20 34l-1-10z" stroke="#ddfc75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>СРЕДИЗЕМНОЕ МОРЕ<br><b>КИПР</b></span></div>
  </div>
@@ -32,9 +40,9 @@
  <div class="sectionTop"><p class="eyebrow"><span class="tick"></span> АВТОПАРК RENTAMANIA</p><p class="hint">Компактные авто, гибриды, SUV, семейные минивэны, багги и скутеры.</p></div>
  <h2 id="fleetTitle">Что берём <em>в поездку?</em></h2>
  <div class="cards">
-  <article class="card car"><div class="pic"><img src="assets/car.webp" width="900" height="620" alt="Автомобиль из материалов Rentamania" loading="lazy"><span>от €17 / сутки</span></div><div class="cardBody"><h3>Автомобили</h3><p>Компактный Nissan March для города, гибрид или минивэн на 7–8 мест для поездки всей семьёй.</p><button class="choose" type="button" data-choice="car">Выбрать авто</button></div></article>
-  <article class="card buggy"><div class="pic"><img src="assets/buggy.webp" width="900" height="620" alt="Багги Rentamania в Пафосе" loading="lazy"><span>от 1 часа по запросу</span></div><div class="cardBody"><h3>Багги и UTV</h3><p>Двухместные багги и UTV до шести мест. Маршрут заранее согласует команда Rentamania.</p><button class="choose" type="button" data-choice="buggy">Выбрать багги</button></div></article>
-  <article class="card scooter"><div class="pic"><img src="assets/scooter.webp" width="900" height="620" alt="Рекламное фото скутера Rentamania на побережье" loading="lazy"><span>от €10 / сутки</span></div><div class="cardBody"><h3>Скутеры</h3><p>Kymco Agility 125 с автоматической коробкой: для Пафоса, набережной и поездок налегке.</p><button class="choose" type="button" data-choice="scooter">Выбрать скутер</button></div></article>
+  <article class="card car"><div class="pic"><img src="assets/car.webp" width="900" height="620" alt="Автомобиль из материалов Rentamania" loading="lazy"><span>от €17 / сутки</span></div><div class="cardBody"><h3>Автомобили</h3><p>Компактный Nissan March для города, гибрид или минивэн на 7–8 мест для поездки всей семьёй.</p><button class="choose" type="button" aria-pressed="false" data-choice="car">Выбрать авто</button></div></article>
+  <article class="card buggy"><div class="pic"><img src="assets/buggy.webp" width="900" height="620" alt="Багги Rentamania в Пафосе" loading="lazy"><span>от 1 часа по запросу</span></div><div class="cardBody"><h3>Багги и UTV</h3><p>Двухместные багги и UTV до шести мест. Маршрут заранее согласует команда Rentamania.</p><button class="choose" type="button" aria-pressed="false" data-choice="buggy">Выбрать багги</button></div></article>
+  <article class="card scooter"><div class="pic"><img src="assets/scooter.webp" width="900" height="620" alt="Рекламное фото скутера Rentamania на побережье" loading="lazy"><span>от €10 / сутки</span></div><div class="cardBody"><h3>Скутеры</h3><p>Kymco Agility 125 с автоматической коробкой: для Пафоса, набережной и поездок налегке.</p><button class="choose" type="button" aria-pressed="false" data-choice="scooter">Выбрать скутер</button></div></article>
  </div>
  <p class="fine">Цены «от» указаны по автопарку Rentamania. Итог зависит от модели, дат и срока аренды. Фото иллюстрируют категории.</p>
  </div>
@@ -53,7 +61,7 @@
  <div class="wrap bookGrid">
    <div class="bookStory"><p class="eyebrow"><span class="tick"></span> ПЛАН ПОЕЗДКИ</p><h2 id="bookingTitle">С чего<br><em>начнём?</em></h2><p>Выберите транспорт, даты и место получения. Посмотрите, как будет выглядеть заявка.</p><a class="official" href="https://www.rentamaniacy.com/ru-RU/">Перейти на официальный сайт</a></div>
    <form id="request" class="ticket">
-    <div class="ticketTop"><strong>Ваши даты</strong><small>ПРЕДПРОСМОТР</small></div>
+    <div class="ticketTop"><strong>Ваши даты</strong><small id="selection" aria-live="polite">ПРЕДПРОСМОТР</small></div>
     <div class="fields">
      <label>Транспорт<span class="select"><select name="vehicle" id="vehicle" required><option value="" disabled selected>Выберите категорию</option><option value="car">Автомобиль</option><option value="buggy">Багги или UTV</option><option value="scooter">Скутер</option></select></span></label>
      <label>Где получить<span class="select"><select name="place" id="place" required><option value="" disabled selected>Выберите место</option><option>Офис в Хлораке</option><option>Отель в районе Пафоса</option><option>Аэропорт Пафоса</option></select></span></label>
@@ -67,6 +75,7 @@
 </section>
 </main>
 <footer><div class="wrap footer"><div><strong>Rentamania LTD</strong><br><span>Griva Digeni 57, Хлорака, Пафос 8220, Кипр</span></div><a href="tel:+35799274973">+357 99 274 973</a><span>Концепт редизайна · не официальный сайт</span></div></footer>
+<div class="mobileDock" id="mobileDock" hidden><a class="primary dockAction" href="#booking">К датам аренды</a></div>
 <dialog id="preview" aria-labelledby="previewTitle"><div class="modal"><button type="button" class="close" aria-label="Закрыть">×</button><p class="eyebrow"><span class="tick"></span> ПРЕДПРОСМОТР</p><h2 id="previewTitle">Ваш план</h2><dl><div><dt>Транспорт</dt><dd id="outVehicle"></dd></div><div><dt>Получение</dt><dd id="outPlace"></dd></div><div><dt>Даты</dt><dd id="outDates"></dd></div></dl><p>Заявка не отправлена, бронь не создана.</p><button type="button" class="primary" id="done">Понятно</button></div></dialog>
-<script src="ride.js"></script>
+<script src="ride.js?v=2"></script>
 </body></html>

@@ -15,9 +15,48 @@ for(const field of [from,until]){
 }
 window.addEventListener('pageshow',syncDates);
 syncDates();
-function showHint(){q('#buggyHint').hidden=vehicle.value!=='buggy';}
-vehicle.addEventListener('change',showHint);
-document.querySelectorAll('.choose').forEach(button=>button.addEventListener('click',()=>{vehicle.value=button.dataset.choice;showHint();q('#booking').scrollIntoView();vehicle.focus({preventScroll:true});}));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const mobile=matchMedia('(max-width:650px)');
+const chooseButtons=[...document.querySelectorAll('.choose')];
+const selectedLabel=q('#selection');
+const dock=q('#mobileDock'), fleet=q('#fleet'), booking=q('#booking'), foot=q('footer');
+let ticketTimer, scrollTask=0;
+function reflectChoice(){
+ q('#buggyHint').hidden=vehicle.value!=='buggy';
+ selectedLabel.toggleAttribute('data-current',Boolean(vehicle.value));
+ selectedLabel.textContent=vehicle.value?vehicle.options[vehicle.selectedIndex].text:'ПРЕДПРОСМОТР';
+ for(const button of chooseButtons){
+  const picked=vehicle.value===button.dataset.choice;
+  button.closest('.card').classList.toggle('selected',picked);
+  button.setAttribute('aria-pressed',String(picked));
+ }
+}
+vehicle.addEventListener('change',reflectChoice);
+window.addEventListener('pageshow',reflectChoice);
+reflectChoice();
+for(const button of chooseButtons)button.addEventListener('click',()=>{
+ vehicle.value=button.dataset.choice;
+ reflectChoice();
+ booking.scrollIntoView({behavior:reduced.matches?'auto':'smooth'});
+ vehicle.focus({preventScroll:true});
+ if(!reduced.matches){
+  const ticket=q('.ticket');
+  ticket.classList.remove('nod');
+  clearTimeout(ticketTimer);
+  ticketTimer=setTimeout(()=>ticket.classList.add('nod'),200);
+ }
+});
+function updateDock(){
+ scrollTask=0;
+ const height=window.innerHeight;
+ dock.hidden=!mobile.matches||fleet.getBoundingClientRect().top>height*.55||booking.getBoundingClientRect().top<height*.92||foot.getBoundingClientRect().top<height;
+}
+function requestDock(){
+ if(!scrollTask)scrollTask=requestAnimationFrame(updateDock);
+}
+window.addEventListener('scroll',requestDock,{passive:true});
+window.addEventListener('resize',requestDock,{passive:true});
+requestDock();
 form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;q('#outVehicle').textContent=vehicle.options[vehicle.selectedIndex].textContent;q('#outPlace').textContent=place.value;q('#outDates').textContent=pretty(from.value)+' – '+pretty(until.value);modal.showModal();q('#done').focus();});
 q('#done').addEventListener('click',()=>modal.close());
 q('.close').addEventListener('click',()=>modal.close());
